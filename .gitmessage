@@ -1,0 +1,9 @@
+# <type>(<scope>): <subject>
+#
+# Types:  docs | feat | fix | style | chore | ci
+# Scopes: manual | lessons | hero | ui | search | build
+#
+# Example:
+#   docs(manual): clarify deterministic replay guarantees
+#
+# Body (optional): explain what changed and why.
