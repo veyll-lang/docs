@@ -263,10 +263,10 @@ export function initSearchModal(onSelectTrack, getLenis, getParsedPages) {
     if (countEl) {
       countEl.textContent = rawTokens.length
         ? `${scored.length} match${scored.length === 1 ? '' : 'es'}`
-        : `${pool.length} indexed`;
+        : '';
     }
     if (footerCtx) {
-      footerCtx.textContent = activeFilter === 'all' ? `${docItems.length} pages · ${lessonItems.length} lessons` : `${pool.length} in ${activeFilter}`;
+      footerCtx.textContent = activeFilter === 'all' ? 'Manual · Lessons · CLI' : `Filter: ${activeFilter}`;
     }
 
     if (currentMatches.length === 0) {
