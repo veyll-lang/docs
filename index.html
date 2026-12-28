@@ -711,7 +711,12 @@
 
         <div class="docs-shell">
           <aside class="docs-sidebar" aria-label="Documentation chapters">
-            <ul class="docs-tree" id="docs-tree"></ul>
+            <div class="docs-sidebar-scroll" id="docs-sidebar-scroll" data-lenis-prevent>
+              <ul class="docs-tree" id="docs-tree"></ul>
+            </div>
+            <div class="docs-rail-track" id="docs-rail-track" aria-hidden="true">
+              <div class="docs-rail-thumb" id="docs-rail-thumb"></div>
+            </div>
           </aside>
 
           <article class="docs-prose" id="docs-prose" aria-live="polite"></article>

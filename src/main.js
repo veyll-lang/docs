@@ -34,6 +34,11 @@ function initSlidingTabBars() {
   });
 }
 
+if (!window.location.hash && 'scrollRestoration' in history) {
+  history.scrollRestoration = 'manual';
+  window.scrollTo(0, 0);
+}
+
 document.addEventListener('contextmenu', (e) => e.preventDefault());
 
 document.addEventListener('keydown', (e) => {

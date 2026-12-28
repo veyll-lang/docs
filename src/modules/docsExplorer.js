@@ -7,6 +7,9 @@ import { copyWithMorph } from './toast.js';
 export function initDocsExplorer(getLenis) {
   const docsSection = document.getElementById('act-docs');
   const footerEl = document.getElementById('act-footer');
+  const sidebarScrollEl = document.getElementById('docs-sidebar-scroll');
+  const docsRailTrack = document.getElementById('docs-rail-track');
+  const docsRailThumb = document.getElementById('docs-rail-thumb');
   const treeEl = document.getElementById('docs-tree');
   const proseEl = document.getElementById('docs-prose');
   const tocEl = document.getElementById('docs-toc-list');
@@ -82,7 +85,7 @@ export function initDocsExplorer(getLenis) {
         </li>`;
     }).join('');
 
-    const sidebar = treeEl.parentElement;
+    const sidebar = sidebarScrollEl || treeEl.parentElement;
     const activeLink = treeEl.querySelector(`.docs-page-link[data-page-id="${activeId}"]`);
     if (sidebar && activeLink) {
       const linkTop = activeLink.offsetTop;
@@ -93,6 +96,62 @@ export function initDocsExplorer(getLenis) {
         sidebar.scrollTop = linkBottom - sidebar.clientHeight + 12;
       }
     }
+    requestAnimationFrame(updateDocsRailThumb);
+  }
+
+  function updateDocsRailThumb() {
+    if (!sidebarScrollEl || !docsRailThumb || !docsRailTrack) return;
+    const maxScroll = Math.max(1, sidebarScrollEl.scrollHeight - sidebarScrollEl.clientHeight);
+    if (sidebarScrollEl.scrollHeight <= sidebarScrollEl.clientHeight + 1) {
+      docsRailThumb.style.opacity = '0';
+      return;
+    }
+    docsRailThumb.style.opacity = '1';
+    const trackH = Math.max(1, docsRailTrack.clientHeight);
+    const ratio = sidebarScrollEl.scrollTop / maxScroll;
+    const thumbH = Math.max(24, (sidebarScrollEl.clientHeight / sidebarScrollEl.scrollHeight) * trackH);
+    docsRailThumb.style.height = `${thumbH}px`;
+    docsRailThumb.style.transform = `translateY(${ratio * (trackH - thumbH)}px)`;
+  }
+
+  if (sidebarScrollEl) {
+    sidebarScrollEl.addEventListener('scroll', updateDocsRailThumb, { passive: true });
+    sidebarScrollEl.addEventListener('wheel', (e) => {
+      if (sidebarScrollEl.scrollHeight <= sidebarScrollEl.clientHeight) return;
+      const atTop = sidebarScrollEl.scrollTop <= 0 && e.deltaY < 0;
+      const atBottom = sidebarScrollEl.scrollTop + sidebarScrollEl.clientHeight >= sidebarScrollEl.scrollHeight - 1 && e.deltaY > 0;
+      if (!atTop && !atBottom) {
+        e.stopPropagation();
+      }
+    }, { passive: true });
+  }
+  window.addEventListener('resize', updateDocsRailThumb, { passive: true });
+
+  if (docsRailTrack && sidebarScrollEl) {
+    let draggingRail = false;
+    const scrubSidebar = (clientY) => {
+      const rect = docsRailTrack.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (clientY - rect.top) / Math.max(1, rect.height)));
+      const maxScroll = Math.max(0, sidebarScrollEl.scrollHeight - sidebarScrollEl.clientHeight);
+      sidebarScrollEl.scrollTop = ratio * maxScroll;
+    };
+    docsRailTrack.addEventListener('pointerdown', (e) => {
+      draggingRail = true;
+      docsRailTrack.classList.add('is-dragging');
+      docsRailTrack.setPointerCapture(e.pointerId);
+      scrubSidebar(e.clientY);
+    });
+    docsRailTrack.addEventListener('pointermove', (e) => {
+      if (draggingRail) scrubSidebar(e.clientY);
+    });
+    const endDrag = (e) => {
+      if (!draggingRail) return;
+      draggingRail = false;
+      docsRailTrack.classList.remove('is-dragging');
+      docsRailTrack.releasePointerCapture(e.pointerId);
+    };
+    docsRailTrack.addEventListener('pointerup', endDrag);
+    docsRailTrack.addEventListener('pointercancel', endDrag);
   }
 
   function setTurnProgress(ratio) {

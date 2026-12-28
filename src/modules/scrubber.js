@@ -165,9 +165,14 @@ export function initScrubber(getLenis) {
     const ratio = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
     const tickIdx = Math.min(TIMELINE_TICKS.length - 1, Math.round(ratio * (TIMELINE_TICKS.length - 1)));
     const targetSec = TIMELINE_TICKS[tickIdx];
+    const lenis = getLenis?.();
+    if (targetSec.target === '#act-hero') {
+      if (lenis) lenis.scrollTo(0, { immediate: true });
+      else window.scrollTo(0, 0);
+      return;
+    }
     const el = document.querySelector(targetSec.target);
     if (!el) return;
-    const lenis = getLenis?.();
     if (lenis) lenis.scrollTo(el, { immediate: true, offset: -72 });
     else el.scrollIntoView({ behavior: 'auto', block: 'start' });
   }
@@ -205,5 +210,8 @@ export function initScrubber(getLenis) {
   }, { passive: true });
 
   updateFromScroll();
-  requestAnimationFrame(() => moveNavIndicator('core'));
+  requestAnimationFrame(() => {
+    const meta = TIMELINE_TICKS[Math.max(0, activeTick)] || TIMELINE_TICKS[0];
+    moveNavIndicator(meta.nav);
+  });
 }

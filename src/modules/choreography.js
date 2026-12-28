@@ -161,25 +161,34 @@ export function initChoreography() {
     };
   }
 
-  const heroLoadTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+  const heroLoadTl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
   if (window.scrollY < 5) {
+    gsap.set('#glyph-core', { opacity: 0, x: -10, y: -18 });
+    gsap.set('#hero-seam', { opacity: 0, scaleX: 0, transformOrigin: 'left center' });
+    gsap.set('#glyph-b1', { opacity: 0, x: -8, y: 14 });
+    gsap.set('#glyph-b2', { opacity: 0, x: -8, y: 14 });
+    gsap.set('#hero-word', { opacity: 0, x: -12 });
+    gsap.set('.hero-reveal', { opacity: 0, y: 12 });
+
     heroLoadTl
-      .fromTo('#glyph-core', { opacity: 0, x: -8, y: -16 }, { opacity: 1, x: 0, y: 0, duration: 0.32 }, 0)
-      .fromTo(
-        '#hero-seam',
-        { opacity: 0, scaleX: 0, transformOrigin: 'left center' },
-        { opacity: 1, scaleX: 1, duration: 0.28 },
-        0.18
-      )
-      .to('#hero-seam', { opacity: 0, duration: 0.22 }, 0.50)
-      .fromTo('#glyph-b1', { opacity: 0, x: -6, y: 12 }, { opacity: 1, x: 0, y: 0, duration: 0.30 }, 0.34)
-      .fromTo('#glyph-b2', { opacity: 0, x: -6, y: 12 }, { opacity: 1, x: 0, y: 0, duration: 0.30 }, 0.42)
-      .fromTo('#hero-word', { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.30 }, 0.54)
-      .fromTo('.hero-reveal', { opacity: 0, y: 12 }, { opacity: 1, y: 0, stagger: 0.05, duration: 0.30 }, 0.62);
+      .to('#glyph-core', { opacity: 1, x: 0, y: 0, duration: 0.38 }, 0)
+      .to('#hero-seam', { opacity: 1, scaleX: 1, duration: 0.32 }, 0.22)
+      .to('#glyph-b1', { opacity: 1, x: 0, y: 0, duration: 0.34 }, 0.42)
+      .to('#glyph-b2', { opacity: 1, x: 0, y: 0, duration: 0.34 }, 0.52)
+      .to('#hero-seam', { opacity: 0, duration: 0.26 }, 0.64)
+      .to('#hero-word', { opacity: 1, x: 0, duration: 0.34 }, 0.68)
+      .to('.hero-reveal', { opacity: 1, y: 0, stagger: 0.06, duration: 0.32 }, 0.78);
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        if (window.scrollY < 5) heroLoadTl.play(0);
+      });
+    });
   }
 
   const birdCanvas = document.getElementById('hero-bird-canvas');
   const bird3D = initHeroBird3D();
+  let inBirdMode = false;
 
   if (window.scrollY < 5) {
     gsap.set('#mobile-progress', { opacity: 0 });
@@ -197,13 +206,17 @@ export function initChoreography() {
       invalidateOnRefresh: true,
       onUpdate: (self) => {
         const p = self.progress;
-        if (p > 0.002 && heroLoadTl.isActive()) {
-          heroLoadTl.progress(1).kill();
-        }
         if (p <= 0.004) {
-          gsap.set(['#glyph-core', '#glyph-b1', '#glyph-b2'], { opacity: 1 });
+          if (inBirdMode) {
+            inBirdMode = false;
+            gsap.set(['#glyph-core', '#glyph-b1', '#glyph-b2'], { opacity: 1 });
+          }
           if (birdCanvas) birdCanvas.style.visibility = 'hidden';
         } else {
+          inBirdMode = true;
+          if (heroLoadTl.isActive()) {
+            heroLoadTl.progress(1).kill();
+          }
           gsap.set(['#glyph-core', '#glyph-b1', '#glyph-b2'], { opacity: 0 });
           if (birdCanvas) birdCanvas.style.visibility = 'visible';
           const depth = Math.max(0, Math.min(1, p / 0.10));
@@ -213,6 +226,7 @@ export function initChoreography() {
         }
       },
       onLeaveBack: () => {
+        inBirdMode = false;
         gsap.set(['#glyph-core', '#glyph-b1', '#glyph-b2', '#hero-word', '.hero-chrome-top', '#hero-chrome-bottom'], {
           opacity: 1,
           x: 0,
