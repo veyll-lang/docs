@@ -1907,6 +1907,21 @@ body.is-modal-open .act-footer {
   overscroll-behavior: contain;
 }
 
+.docs-pager-chevron { display: none; }
+
+@media (max-width: 767px) {
+  .docs-pager-label { display: none; }
+  .docs-pager-chevron { display: block; }
+  .docs-pager-btn {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 10px 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
 .search-backdrop[hidden] { display: none; }
 
 .search-dialog {

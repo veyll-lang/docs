@@ -196,8 +196,8 @@ export function initDocsExplorer(getLenis) {
         </div>
         <div class="md-content">${page.html}</div>
         <div class="docs-pager">
-          ${prev ? `<button type="button" class="btn-secondary" data-pager-id="${prev.id}">← ${prev.num} · ${prev.title}</button>` : '<span></span>'}
-          ${next ? `<button type="button" class="btn-secondary" data-pager-id="${next.id}">${next.num} · ${next.title} →</button>` : '<span></span>'}
+          ${prev ? `<button type="button" class="btn-secondary docs-pager-btn" data-pager-id="${prev.id}" aria-label="Previous: ${prev.num} · ${prev.title}"><span class="docs-pager-label">← ${prev.num} · ${prev.title}</span><svg class="docs-pager-chevron" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><polygon points="10.5,2.5 4.5,8 10.5,13.5" /></svg></button>` : '<span></span>'}
+          ${next ? `<button type="button" class="btn-secondary docs-pager-btn" data-pager-id="${next.id}" aria-label="Next: ${next.num} · ${next.title}"><span class="docs-pager-label">${next.num} · ${next.title} →</span><svg class="docs-pager-chevron" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><polygon points="5.5,2.5 11.5,8 5.5,13.5" /></svg></button>` : '<span></span>'}
         </div>
         ${
           next
@@ -338,6 +338,54 @@ export function initDocsExplorer(getLenis) {
     },
     { passive: false, capture: true }
   );
+
+  let touchStartY = null;
+  const TOUCH_THRESHOLD = 72;
+
+  window.addEventListener(
+    'touchstart',
+    (e) => {
+      if (isTransitioning || e.touches.length !== 1) return;
+      const proseRect = proseEl.getBoundingClientRect();
+      const inProse =
+        proseRect.top <= window.innerHeight * 0.65 &&
+        proseRect.bottom >= window.innerHeight * 0.25;
+      touchStartY = inProse ? e.touches[0].clientY : null;
+    },
+    { passive: true }
+  );
+
+  window.addEventListener(
+    'touchmove',
+    (e) => {
+      if (isTransitioning || touchStartY === null || e.touches.length !== 1) return;
+      const deltaY = touchStartY - e.touches[0].clientY;
+      const proseRect = proseEl.getBoundingClientRect();
+      const atBottom = proseRect.bottom <= window.innerHeight + 28;
+      const atTop = proseRect.top >= 48 && proseRect.top <= window.innerHeight * 0.45;
+      const canTurnDown = deltaY > 0 && atBottom && activeIdx < parsedPages.length - 1;
+      const canTurnUp = deltaY < 0 && atTop && activeIdx > 0;
+
+      if (!canTurnDown && !canTurnUp) return;
+
+      setTurnProgress(canTurnDown ? Math.min(1, Math.abs(deltaY) / TOUCH_THRESHOLD) : 0);
+      if (Math.abs(deltaY) >= TOUCH_THRESHOLD) {
+        touchStartY = null;
+        setTurnProgress(1);
+        if (canTurnDown) {
+          transitionToPage(parsedPages[activeIdx + 1].id, 1);
+        } else if (canTurnUp) {
+          transitionToPage(parsedPages[activeIdx - 1].id, -1);
+        }
+      }
+    },
+    { passive: true }
+  );
+
+  window.addEventListener('touchend', () => {
+    touchStartY = null;
+    if (!isTransitioning) setTurnProgress(0);
+  }, { passive: true });
 
   treeEl.addEventListener('click', (e) => {
     const groupBtn = e.target.closest('.docs-group-btn');
