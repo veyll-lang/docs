@@ -8,23 +8,15 @@ hint: Try editing a numeric literal in the starter code and re-run `veyl check` 
 summary: Enforce a relationship between two separate states.
 ---
 
-### Everyday Intuition
+# Solvency Margin
 
-A standing constraint works like a guardrail on a mountain road—it stops invalid moves before they happen.
+Enforce a relationship between two separate states. This lesson belongs to the **Constraints** track and builds intuition for how Veyll models time and constraints before you move on to larger multi-module systems.
 
-### Walkthrough
+## Everyday Intuition
 
-Constraints are not limited to a single variable—they can express relational invariants across multiple states simultaneously.
+In conventional software, a variable silently forgets what it used to hold the moment you overwrite it. If a bug happens three steps later, you are left guessing how the program got into trouble. Veyll reverses that habit: every value lives on an explicit timeline `t`, and every rule you declare acts like an automatic guardrail watching every possible future step. Instead of hoping an invalid state never occurs in production, you let the compiler inspect every branch ahead of time and prune the bad ones before anything is committed.
 
-Here `Solvency` guarantees that `Reserve(t) - Debt(t)` never drops below a safety margin of `1000`. Borrowing `3500` brings `Debt` to `4500`, leaving a margin of only `500`, so `take` is pruned and only `hold` survives.
-
-### Predict Before You Run
-
-Before pressing **Run**, trace tick `t = 0` and `t = 1` in your head: does every branch stay inside the declared constraints, or will the solver prune a path?
-
-### Try Breaking It
-
-Change one threshold or transition value in the editor, run `veyl check`, and inspect the diagnostic output and timeline hash.
+## Starter Code
 
 ```vyl
 state Reserve(t) : Int = 5000
@@ -38,3 +30,29 @@ fn main() {
   borrow(3500)
 }
 ```
+
+## Line-by-Line Walkthrough
+
+- **Time-indexed states** (`Reserve(t) : Int`, `Debt(t) : Int`): Declare the values tracked at each logical tick `t`. Frame `t = 0` holds the initial values before any transition runs.
+- **Standing rule** (`Solvency`): Checked across every reachable tick. Any branch that breaks a rule is stamped `✕ PRUNED` immediately.
+- **Reversible branch** (`borrow`): Uses `~>` arms to compute frame `t + 1` from frame `t`. Every right-hand expression reads the clean pre-step snapshot.
+- **Entry point** (`fn main()`): Executes the starting scenario from frame `t = 0` so the solver can explore every resulting trajectory.
+
+## Predict Before You Run
+
+Before pressing **Run**, trace the starting values at `t = 0` in your head:
+
+1. Which expressions execute first inside `main()` or `test`, and what values do they produce at `t = 1`?
+2. Do all active arms satisfy every standing `constraint` or `invariant`, or will the solver prune a candidate timeline?
+3. Notice that the runner executes `veyl check` to verify this lesson.
+
+## Break-It & Fix-It Challenge
+
+Once you see the initial `● VERIFIED` or `✕ PRUNED` output in the terminal, try a small experiment right in the editor:
+
+- **Break it**: Adjust a numeric literal, transition delta, or bound so an arm crosses a constraint boundary, then click **Run** to inspect the exact `✕ PRUNED` tick and counterexample value.
+- **Fix it**: Restore safety either by tightening the transition logic or by adding a safe fallback arm. **Hint**: Try editing a numeric literal in the starter code and re-run `veyl check` to watch how the solver reacts.
+
+## What the Compiler Checks
+
+When you run `veyl check`, `veyl` parses the file, lowers it to deterministic HIR and MIR, and evaluates every reachable trajectory in canonical order. Surviving paths receive a `● VERIFIED` status and a reproducible BLAKE3 fingerprint, while any violated rule prints the earliest failing tick so you can fix the root cause in seconds.
