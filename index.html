@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veyll Documentation — Beyond Linear Execution</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <link rel="manifest" href="./site.webmanifest" />
+  <meta name="description" content="Official documentation portal, interactive playground, and temporal execution explorer for Veyll (veyll-lang/veyll)." />
+  <link rel="canonical" href="https://veyll-lang.github.io/docs/" />
+  <meta name="author" content="Veyll Language Team" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#07090D" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#F8F9FB" media="(prefers-color-scheme: light)" />
+
+  
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Veyll Documentation" />
+  <meta property="og:title" content="Veyll Documentation — Beyond Linear Execution" />
+  <meta property="og:description" content="Official documentation portal, interactive tutorial, and temporal execution explorer for Veyll (veyll-lang/veyll)." />
+  <meta property="og:url" content="https://veyll-lang.github.io/docs/" />
+  <meta property="og:image" content="https://veyll-lang.github.io/docs/og-image.png" />
+  <meta property="og:image:secure_url" content="https://veyll-lang.github.io/docs/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Veyll — Beyond linear execution. Temporal constraint programming documentation." />
+  <meta property="og:locale" content="en_US" />
+
+  
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Veyll Documentation — Beyond Linear Execution" />
+  <meta name="twitter:description" content="Temporal constraint programming, deterministic replay, Loom packages, and Veyll Trace." />
+  <meta name="twitter:image" content="https://veyll-lang.github.io/docs/og-image.png" />
+  <meta name="twitter:image:alt" content="Veyll — Beyond linear execution. Temporal constraint programming documentation." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./src/styles/tokens.css" />
+  <link rel="stylesheet" href="./src/styles/layout.css" />
+  <link rel="stylesheet" href="./src/styles/components.css" />
+  <noscript>
+    <style>
+      .hero-reveal, .reveal-heading, .beat-step, .taxonomy-card, .spec-card, .quickstart-strip {
+        opacity: 1 !important; transform: none !important; clip-path: none !important;
+      }
+    </style>
+  </noscript>
+</head>
+<body>
+  
+  <svg class="grain-overlay" aria-hidden="true">
+    <filter id="veyll-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch" />
+    </filter>
+    <rect width="100%" height="100%" filter="url(#veyll-grain)" />
+  </svg>
+
+  
+  <div class="ambient-blooms" aria-hidden="true">
+    <div class="bloom bloom-indigo"></div>
+    <div class="bloom bloom-mint"></div>
+    <div class="bloom bloom-amber"></div>
+  </div>
+
+  
+  <div class="timeline-spine" id="timeline-spine" aria-hidden="true"></div>
+
+  
+  <header class="hud-bar" role="banner">
+    <a href="#act-hero" class="hud-brand" data-scroll-target="#act-hero">
+      <svg width="24" height="24" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <line x1="2" y1="33" x2="62" y2="33" stroke="var(--accent-amber)" stroke-width="1.5" />
+        <path d="M8 12H16L32 44L36 36H44L36 52H28L8 12Z" fill="var(--text-primary)" />
+        <path d="M39 30L48 12H56L47 30H39Z" fill="var(--accent-indigo)" />
+        <path d="M28 26L35 12H43L36 26H28Z" fill="var(--text-primary)" />
+      </svg>
+      <span>Veyll</span>
+      <span class="hud-brand-tag">docs</span>
+    </a>
+
+    <nav class="hud-nav" id="hud-nav" aria-label="Section quick-jump">
+      <a href="#act-hero" class="hud-nav-pill is-active" data-nav="hero" data-scroll-target="#act-hero">Home</a>
+      <a href="#act-scrolly" class="hud-nav-pill" data-nav="solver" data-scroll-target="#act-scrolly">Solver</a>
+      <a href="#act-lang" class="hud-nav-pill" data-nav="core" data-scroll-target="#act-lang">Core</a>
+      <a href="#act-cli" class="hud-nav-pill" data-nav="cli" data-scroll-target="#act-cli">CLI</a>
+      <a href="#act-loom" class="hud-nav-pill" data-nav="loom" data-scroll-target="#act-loom">Loom</a>
+      <a href="#act-trace" class="hud-nav-pill" data-nav="trace" data-scroll-target="#act-trace">Trace</a>
+      <a href="#act-vscode" class="hud-nav-pill" data-nav="vscode" data-scroll-target="#act-vscode">VS Code</a>
+      <a href="#act-spec" class="hud-nav-pill" data-nav="spec" data-scroll-target="#act-spec">Spec</a>
+      <a href="#act-tutorial" class="hud-nav-pill" data-nav="tutorial" data-scroll-target="#act-tutorial">Tutorial</a>
+      <a href="#act-docs" class="hud-nav-pill" data-nav="docs" data-scroll-target="#act-docs">Docs</a>
+      <span class="hud-nav-indicator" id="hud-nav-indicator" aria-hidden="true"></span>
+    </nav>
+
+    <div class="hud-actions">
+      <button type="button" class="hud-btn" id="search-trigger" aria-label="Open documentation search">
+        <span>Search</span>
+        <kbd class="kbd-hint">⌘K</kbd>
+      </button>
+      <button type="button" class="hud-btn" id="theme-toggle" aria-label="Toggle dark and light theme" aria-pressed="false">
+        <span id="theme-toggle-label">Light</span>
+      </button>
+      <a href="https://github.com/veyll-lang/veyll" target="_blank" rel="noopener noreferrer" class="hud-btn">GitHub →</a>
+    </div>
+  </header>
+
+  
+  <div class="mobile-progress-hairline" id="mobile-progress" aria-hidden="true"></div>
+
+  
+  <aside class="time-scrubber" id="time-scrubber" aria-label="Temporal timeline scrubber">
+    <div class="scrubber-track" id="scrubber-track" role="slider" aria-label="Timeline tick" aria-valuemin="0" aria-valuemax="40" aria-valuenow="0" tabindex="0">
+      <div class="scrubber-rail" aria-hidden="true"></div>
+      <div class="scrubber-playhead" id="scrubber-playhead" aria-hidden="true"></div>
+      <div class="scrubber-tooltip tabular" id="scrubber-tooltip" aria-hidden="true">ACT I · t=00</div>
+      <ol class="scrubber-ticks" id="scrubber-ticks"></ol>
+    </div>
+  </aside>
+
+  <main id="main-content">
+    
+    <section class="act-hero" id="act-hero">
+      <canvas class="ambient-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+      <svg class="hero-ambient-grid" id="hero-ambient-grid" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g stroke="var(--border-hairline-strong)" stroke-width="1" fill="none">
+          <path d="M 100 0 L 460 720" />
+          <path d="M 380 0 L 740 720" />
+          <path d="M 820 0 L 460 720" />
+          <path d="M 1100 0 L 740 720" />
+          <line x1="0" y1="360" x2="1200" y2="360" stroke="var(--accent-amber)" stroke-opacity="0.35" stroke-dasharray="6 6" />
+        </g>
+      </svg>
+      <canvas class="hero-bird-canvas" id="hero-bird-canvas" aria-hidden="true"></canvas>
+
+      <div class="hero-stage" id="hero-stage">
+        <div class="hero-chrome-top hero-reveal">
+          <div class="hero-telemetry-strip tabular">
+            <span class="badge badge-valid">● v1.0.1</span>
+            <span>t=00</span>
+            <span>BLAKE3 · 0x7c1a..00f2</span>
+          </div>
+        </div>
+
+        <div class="hero-logo-monument" id="hero-logo-monument">
+          <h1 class="sr-only">Veyll Documentation — Beyond Linear Execution</h1>
+          <svg class="hero-logo-svg" id="hero-logo-svg" viewBox="0 0 320 80" fill="none" role="img" aria-label="Veyll — Animated Logo">
+            <g transform="translate(46, 8)">
+              <line class="seam" id="hero-seam" x1="2" y1="33" x2="62" y2="33" stroke="var(--accent-amber)" stroke-width="1.5" />
+              <path class="core" id="glyph-core" d="M8 12H16L32 44L36 36H44L36 52H28L8 12Z" fill="var(--text-primary)" />
+              <path class="b1" id="glyph-b1" d="M39 30L48 12H56L47 30H39Z" fill="var(--accent-indigo)" />
+              <path class="b2" id="glyph-b2" d="M28 26L35 12H43L36 26H28Z" fill="var(--text-primary)" />
+            </g>
+            <text class="word" id="hero-word" x="126" y="53" fill="var(--text-primary)" font-family="'Space Grotesk', -apple-system, sans-serif" font-size="40" font-weight="500" letter-spacing="-0.03em">Veyll</text>
+          </svg>
+        </div>
+
+        <div class="hero-chrome-bottom" id="hero-chrome-bottom">
+          <p class="hero-tagline hero-reveal">Beyond linear execution.</p>
+          <p class="hero-subtitle hero-reveal">state · constraint · branch · reversible ~&gt; · deterministic replay</p>
+
+          <div class="hero-actions hero-reveal">
+            <a href="#act-scrolly" class="btn-primary hero-magnetic" data-scroll-target="#act-scrolly">Start Reading ↓</a>
+            <a href="#act-loom" class="btn-secondary hero-magnetic" data-scroll-target="#act-loom">Explore Loom ↓</a>
+            <a href="#act-trace" class="btn-secondary hero-magnetic" data-scroll-target="#act-trace">Inspect Trace ↓</a>
+          </div>
+
+          <div class="hero-terminal-preview hero-reveal" aria-live="polite">
+            <span class="hero-term-prompt">$</span>
+            <span class="hero-term-line"><span id="hero-cycle-cmd">veyl check --timeline=all ledger.vyl</span><span class="hero-term-caret" aria-hidden="true"></span></span>
+            <span id="hero-cycle-status" class="badge badge-valid">● VERIFIED</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="act-section" id="act-scrolly">
+      <div class="spine-origin-node" id="act2-origin-node" aria-hidden="true">
+        <span class="spine-origin-dot"></span>
+        <span class="spine-origin-label tabular">t=00</span>
+      </div>
+      <div class="container">
+        <header class="section-header">
+          <p class="section-kicker" style="--kicker-color: var(--accent-indigo);">Act II · Mental Model</p>
+          <h2 class="section-title reveal-heading">Time as a Dimension</h2>
+          <p class="section-lead">Conventional code overwrites values in place and discovers mistakes too late. Veyll keeps a clean history of each step—testing possible futures side by side and dropping bad paths before anything is saved.</p>
+        </header>
+
+        <div class="scrolly-grid">
+          <div class="scrolly-beats">
+            <article class="beat-step is-active" data-beat="0">
+              <div class="beat-tick tabular">t = 00 · Origin</div>
+              <h3 class="beat-title">Start with a value that remembers</h3>
+              <p class="beat-copy"><code>state Balance(t) : Int = 1000</code> begins a clean, traceable record at step zero.</p>
+            </article>
+
+            <article class="beat-step" data-beat="1">
+              <div class="beat-tick tabular">t = 04 · Standing Rule</div>
+              <h3 class="beat-title">Draw a line your code cannot cross</h3>
+              <p class="beat-copy"><code>constraint NonNeg { forall t: Balance(t) &gt;= 0 }</code> sets a standing rule across every step so the balance never dips below zero.</p>
+            </article>
+
+            <article class="beat-step" data-beat="2">
+              <div class="beat-tick tabular">t = 08 · Branching</div>
+              <h3 class="beat-title">Explore two futures side by side</h3>
+              <p class="beat-copy"><code>branch settle(amount)</code> tests both candidate paths at once—<code>#01</code> (Indigo) and <code>#03</code> (Cyan)—using reversible <code>~&gt;</code> steps.</p>
+            </article>
+
+            <article class="beat-step" data-beat="3">
+              <div class="beat-tick tabular">t = 12 · Resolve</div>
+              <h3 class="beat-title">Keep what holds. Drop what breaks.</h3>
+              <p class="beat-copy">Path <code>#03</code> drops below zero and is quietly removed (<strong>✕ PRUNED got -50</strong>). Path <code>#01</code> settles cleanly (<strong>● VERIFIED → 0x9f2a..c41e</strong>). Scroll up to watch it unwind.</p>
+            </article>
+          </div>
+
+          <div class="scrolly-stage-wrap">
+            <div class="glass-panel tilt-entrance">
+              <div class="scrolly-card-bar">
+                <span>ledger.vyl · Live Execution Graph</span>
+                <span class="badge badge-amber tabular" id="graph-phase-badge">t=00 · Origin</span>
+              </div>
+
+              <pre class="scrolly-code"><code><span class="code-line is-highlighted" data-code-beat="0"><span class="tok-kw">state</span> Balance(t) : <span class="tok-type">Int</span> = <span class="tok-num">1000</span></span>
+<span class="code-line" data-code-beat="1"><span class="tok-kw">constraint</span> NonNeg { <span class="tok-kw">forall</span> t: Balance(t) <span class="tok-op">&gt;=</span> <span class="tok-num">0</span> }</span>
+<span class="code-line" data-code-beat="2"><span class="tok-kw">branch</span> settle(amount) {</span>
+<span class="code-line" data-code-beat="2">  commit <span class="tok-op">~&gt;</span> Balance(t+<span class="tok-num">1</span>) = Balance(t) - amount</span>
+<span class="code-line" data-code-beat="2">  revert <span class="tok-op">~&gt;</span> Balance(t+<span class="tok-num">1</span>) = Balance(t)</span>
+<span class="code-line" data-code-beat="3">} <span class="tok-cm">// #03 pruned (-50), #01 verified (0x9f2a..c41e)</span></span></code></pre>
+
+              <div class="scrolly-graph-wrap">
+                <svg class="execution-graph-svg" viewBox="0 0 460 270" role="img" aria-label="1:2 slope execution graph with amber constraint plane, pruned branch, and verified convergence">
+                  <line x1="20" y1="140" x2="440" y2="140" stroke="var(--border-hairline)" stroke-width="1" />
+                  <line x1="80" y1="30" x2="80" y2="250" stroke="var(--border-hairline)" stroke-width="1" />
+                  <line x1="160" y1="30" x2="160" y2="250" stroke="var(--border-hairline)" stroke-width="1" />
+
+                  <g id="graph-constraint-plane" opacity="0">
+                    <line x1="290" y1="24" x2="290" y2="248" stroke="var(--accent-amber)" stroke-width="1.8" stroke-dasharray="5 5" />
+                    <text x="296" y="34" fill="var(--accent-amber)" font-family="var(--font-mono)" font-size="10">NonNeg (Balance &gt;= 0)</text>
+                  </g>
+
+                  <line x1="80" y1="140" x2="160" y2="140" stroke="var(--accent-indigo)" stroke-width="2.5" />
+                  <circle cx="80" cy="140" r="5" fill="var(--accent-indigo)" />
+                  <text x="64" y="160" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="10">t=00</text>
+
+                  <path id="graph-branch-01" d="M 160 140 L 195 70 L 390 70" fill="none" stroke="var(--accent-indigo)" stroke-width="2.5" stroke-dasharray="274" stroke-dashoffset="274" />
+                  <path id="graph-branch-03" d="M 160 140 L 195 210 L 290 210" fill="none" stroke="var(--accent-cyan)" stroke-width="2.5" stroke-dasharray="174" stroke-dashoffset="174" />
+
+                  <g id="graph-branch-labels" opacity="0">
+                    <circle cx="160" cy="140" r="4" fill="var(--accent-amber)" />
+                    <text x="198" y="60" fill="var(--accent-indigo)" font-family="var(--font-mono)" font-size="10">▲ #01 commit ~&gt; (+250)</text>
+                    <text x="198" y="230" fill="var(--accent-cyan)" font-family="var(--font-mono)" font-size="10">▲ #03 overdraw ~&gt; (-50)</text>
+                  </g>
+
+                  <g id="graph-pruned-group" opacity="0">
+                    <line x1="290" y1="210" x2="345" y2="210" stroke="var(--accent-coral)" stroke-width="2" stroke-dasharray="3 3" />
+                    <circle cx="290" cy="210" r="5.5" fill="var(--accent-coral)" />
+                    <rect x="298" y="182" width="122" height="20" rx="4" fill="var(--accent-coral-dim)" stroke="var(--accent-coral)" stroke-width="1" />
+                    <text x="306" y="196" fill="var(--accent-coral)" font-family="var(--font-mono)" font-size="10">✕ PRUNED (got -50)</text>
+                  </g>
+
+                  <g id="graph-verified-group" opacity="0">
+                    <circle cx="390" cy="70" r="6" fill="var(--accent-mint)" />
+                    <rect x="296" y="84" width="154" height="22" rx="4" fill="var(--accent-mint-dim)" stroke="var(--accent-mint)" stroke-width="1" />
+                    <text x="303" y="99" fill="var(--accent-mint)" font-family="var(--font-mono)" font-size="9.5">● VERIFIED → 0x9f2a..c41e</text>
+                  </g>
+                </svg>
+
+                <div class="graph-legend">
+                  <span class="badge badge-valid">● Verified</span>
+                  <span class="badge badge-branch">▲ Branched (~&gt;)</span>
+                  <span class="badge badge-pruned">✕ Pruned</span>
+                  <span class="badge badge-amber">┃ Constraint Plane</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="act-section" id="act-lang">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-kicker" style="--kicker-color: var(--accent-blue);">Act III · Language Reference</p>
+          <h2 class="section-title reveal-heading">Declarations, Types &amp; Rules</h2>
+          <p class="section-lead">A small, readable syntax built to read like a contract. Three keywords—<code>state</code>, <code>constraint</code>, and <code>branch</code>—carry most of the language.</p>
+        </header>
+
+        <div class="grid-2">
+          <div class="glass-panel" style="padding: 20px;">
+            <div class="tab-bar" id="lang-ref-tabs" role="tablist">
+              <button type="button" class="tab-pill is-active" data-lang-tab="declarations">Declarations</button>
+              <button type="button" class="tab-pill" data-lang-tab="types">Types &amp; Indexing</button>
+              <button type="button" class="tab-pill" data-lang-tab="operators">Arrows &amp; Rules</button>
+            </div>
+            <p class="prose-copy" id="lang-ref-body" style="margin-bottom: 14px;"></p>
+            <div class="code-panel" style="margin-bottom: 0;">
+              <div class="code-panel-header">
+                <span class="badge badge-indigo">core.vyl</span>
+                <button type="button" class="code-copy-btn" id="lang-ref-copy">Copy</button>
+              </div>
+              <pre class="code-panel-body"><code id="lang-ref-code"></code></pre>
+            </div>
+          </div>
+
+          <div class="glass-panel" style="padding: 20px;">
+            <div class="tab-bar" id="lang-ex-tabs" role="tablist">
+              <button type="button" class="tab-pill is-active" data-ex="ledger">ledger.vyl</button>
+              <button type="button" class="tab-pill" data-ex="consensus">consensus.vyl</button>
+              <button type="button" class="tab-pill" data-ex="pendulum">pendulum.vyl</button>
+            </div>
+            <div class="code-panel" style="margin-bottom: 0;">
+              <div class="code-panel-header">
+                <div class="code-tabs" id="lang-ex-views">
+                  <button type="button" class="code-tab is-active" data-view="code">.vyl</button>
+                  <button type="button" class="code-tab" data-view="output">Output</button>
+                  <button type="button" class="code-tab" data-view="diff">Timeline Diff</button>
+                </div>
+                <button type="button" class="code-copy-btn" id="lang-ex-copy">Copy</button>
+              </div>
+              <pre class="code-panel-body"><code id="lang-ex-code"></code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="act-section" id="act-cli">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-kicker" style="--kicker-color: var(--accent-indigo);">Act IV · Compiler &amp; CLI</p>
+          <h2 class="section-title reveal-heading">Five Steps from Source to Proof</h2>
+          <p class="section-lead">Every <code>.vyl</code> file moves through five predictable stages—reading your code, checking the rules, testing each branch, and sealing the result with a reproducible fingerprint.</p>
+        </header>
+
+        <div class="glass-panel pipeline-svg-wrap">
+          <svg viewBox="0 0 920 110" style="width: 100%; height: auto; display: block;" role="img" aria-label="veylc compiler pipeline from veyl-syntax to veyl-diag">
+            <g stroke="var(--accent-indigo)" stroke-width="2" fill="none">
+              <path class="cli-pipe-edge" d="M 150 55 L 188 55" stroke-dasharray="38" stroke-dashoffset="38" />
+              <path class="cli-pipe-edge" d="M 332 55 L 370 55" stroke-dasharray="38" stroke-dashoffset="38" />
+              <path class="cli-pipe-edge" d="M 514 55 L 552 55" stroke-dasharray="38" stroke-dashoffset="38" />
+              <path class="cli-pipe-edge" d="M 696 55 L 734 55" stroke-dasharray="38" stroke-dashoffset="38" />
+            </g>
+            <g stroke="var(--accent-cyan)" stroke-width="2.5" fill="none" stroke-dasharray="10 50">
+              <path class="edge-pulse cli-packet" d="M 150 55 L 188 55" />
+              <path class="edge-pulse cli-packet" d="M 332 55 L 370 55" />
+              <path class="edge-pulse cli-packet" d="M 514 55 L 552 55" />
+              <path class="edge-pulse cli-packet" d="M 696 55 L 734 55" />
+            </g>
+            <g font-family="var(--font-mono)" font-size="12" text-anchor="middle">
+              <g class="cli-pipe-node" data-stage="0">
+                <rect x="8" y="30" width="142" height="50" rx="6" fill="var(--bg-surface)" stroke="var(--accent-indigo)" />
+                <text x="79" y="59" fill="var(--text-primary)">veyl-syntax</text>
+              </g>
+              <g class="cli-pipe-node" data-stage="1">
+                <rect x="190" y="30" width="142" height="50" rx="6" fill="var(--bg-surface)" stroke="var(--accent-blue)" />
+                <text x="261" y="59" fill="var(--text-primary)">veyl-hir</text>
+              </g>
+              <g class="cli-pipe-node" data-stage="2">
+                <rect x="372" y="30" width="142" height="50" rx="6" fill="var(--bg-surface)" stroke="var(--accent-amber)" />
+                <text x="443" y="59" fill="var(--text-primary)">veyl-solver</text>
+              </g>
+              <g class="cli-pipe-node" data-stage="3">
+                <rect x="554" y="30" width="142" height="50" rx="6" fill="var(--bg-surface)" stroke="var(--accent-mint)" />
+                <text x="625" y="59" fill="var(--text-primary)">veyl-runtime</text>
+              </g>
+              <g class="cli-pipe-node" data-stage="4">
+                <rect x="736" y="30" width="176" height="50" rx="6" fill="var(--bg-surface)" stroke="var(--accent-cyan)" />
+                <text x="824" y="59" fill="var(--text-primary)">veyl-diag</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <div class="tab-bar" id="cli-filter-tabs">
+          <button type="button" class="tab-pill is-active" data-cli-cat="all">All Commands</button>
+          <button type="button" class="tab-pill" data-cli-cat="scaffold">new</button>
+          <button type="button" class="tab-pill" data-cli-cat="verify">check</button>
+          <button type="button" class="tab-pill" data-cli-cat="execute">run</button>
+          <button type="button" class="tab-pill" data-cli-cat="debug">trace</button>
+        </div>
+
+        <div class="grid-2" id="cli-matrix"></div>
+
+        <div class="code-panel" style="margin-top: 20px;">
+          <div class="code-panel-header">
+            <span class="badge badge-valid">● Simulated Terminal Replay</span>
+            <button type="button" class="code-copy-btn" id="cli-replay-copy">Copy</button>
+          </div>
+          <pre class="code-panel-body"><code id="cli-replay-output"></code></pre>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="act-section" id="act-loom">
+      <div class="container">
+        <svg class="svg-divider" viewBox="0 0 1000 36" preserveAspectRatio="none" aria-hidden="true">
+          <path class="loom-warp" d="M 0 18 L 460 18 L 478 32 L 522 4 L 540 18 L 1000 18" fill="none" stroke="var(--accent-mint)" stroke-width="1.5" stroke-dasharray="1040" stroke-dashoffset="1040" />
+          <path class="loom-weft" d="M 1000 18 L 540 18 L 522 32 L 478 4 L 460 18 L 0 18" fill="none" stroke="var(--accent-indigo)" stroke-width="1.35" stroke-dasharray="1040" stroke-dashoffset="1040" />
+        </svg>
+
+        <header class="section-header">
+          <p class="section-kicker" style="--kicker-color: var(--accent-mint);">Act V · Veyll Loom Registry</p>
+          <h2 class="section-title reveal-heading">Three Kinds of Packages</h2>
+          <p class="section-lead">Veyll Loom organizes shared code by what it actually does. Every package is pinned by content hash, checked against your rules, and recorded in a public log.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;">
+            <a href="https://veyll-lang.github.io/loom/" target="_blank" rel="noopener noreferrer" class="btn-secondary">Browse Loom Registry ↗</a>
+            <a href="https://github.com/veyll-lang/loom" target="_blank" rel="noopener noreferrer" class="hud-btn">veyll-lang/loom ↗</a>
+          </div>
+        </header>
+
+        <div class="grid-3" style="margin-bottom: 24px;">
+          <article class="glass-panel magnetic-card taxonomy-card" style="--card-accent: var(--accent-mint);">
+            <span class="badge badge-valid">● Class I · Knot</span>
+            <h3 class="taxonomy-title">Knot</h3>
+            <p class="prose-copy">Standalone rules and invariants you can drop into any project.</p>
+            <div class="taxonomy-pkgs">@veyll/non-neg · @veyll/conservation</div>
+          </article>
+
+          <article class="glass-panel magnetic-card taxonomy-card" style="--card-accent: var(--accent-cyan);">
+            <span class="badge badge-branch">▲ Class II · Strand</span>
+            <h3 class="taxonomy-title">Strand</h3>
+            <p class="prose-copy">Time-aware data structures and reversible building blocks.</p>
+            <div class="taxonomy-pkgs">@core/temporal-map · @veyll/quorum</div>
+          </article>
+
+          <article class="glass-panel magnetic-card taxonomy-card" style="--card-accent: var(--accent-indigo);">
+            <span class="badge badge-indigo">◆ Class III · Weave</span>
+            <h3 class="taxonomy-title">Weave</h3>
+            <p class="prose-copy">Complete, verified domain libraries—like ledgers and math kernels.</p>
+            <div class="taxonomy-pkgs">@veyll/ledger · @veyll/temporal-math</div>
+          </article>
+        </div>
+
+        <div class="glass-panel pipeline-svg-wrap">
+          <svg viewBox="0 0 920 104" style="width: 100%; height: auto; display: block;" role="img" aria-label="Loom architecture pipeline from veyl.toml to loom-tlog">
+            <g stroke="var(--accent-mint)" stroke-width="2" fill="none">
+              <path class="loom-pipe-edge" d="M 185 52 L 245 52" stroke-dasharray="60" stroke-dashoffset="60" />
+              <path class="loom-pipe-edge" d="M 455 52 L 515 52" stroke-dasharray="60" stroke-dashoffset="60" />
+              <path class="loom-pipe-edge" d="M 715 52 L 765 52" stroke-dasharray="50" stroke-dashoffset="50" />
+            </g>
+            <g stroke="var(--accent-indigo)" stroke-width="2.5" fill="none" stroke-dasharray="12 48">
+              <path class="edge-pulse" d="M 185 52 L 245 52" />
+              <path class="edge-pulse" d="M 455 52 L 515 52" />
+              <path class="edge-pulse" d="M 715 52 L 765 52" />
+            </g>
+            <g font-family="var(--font-mono)" font-size="11.5" text-anchor="middle">
+              <rect x="8" y="28" width="177" height="48" rx="6" fill="var(--bg-surface)" stroke="var(--accent-mint)" />
+              <text x="96" y="56" fill="var(--text-primary)">veyl.toml</text>
+
+              <rect x="247" y="28" width="208" height="48" rx="6" fill="var(--bg-surface)" stroke="var(--accent-mint)" />
+              <text x="351" y="56" fill="var(--text-primary)">loom-resolver (SemVer)</text>
+
+              <g id="loom-resolver-badge" opacity="0">
+                <rect x="285" y="4" width="132" height="19" rx="9" fill="var(--accent-mint-dim)" stroke="var(--accent-mint)" stroke-width="1" />
+                <text x="351" y="17" fill="var(--accent-mint)" font-size="10">required ⊆ exported</text>
+              </g>
+
+              <rect x="517" y="28" width="198" height="48" rx="6" fill="var(--bg-surface)" stroke="var(--accent-mint)" />
+              <text x="616" y="56" fill="var(--text-primary)">.vylpkg + veyl.lock</text>
+
+              <rect x="767" y="28" width="145" height="48" rx="6" fill="var(--bg-surface)" stroke="var(--accent-amber)" />
+              <text x="839" y="56" fill="var(--text-primary)">loom-tlog</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="tab-bar" id="loom-tabs">
+          <button type="button" class="tab-pill is-active" data-loom-tab="cli">Loom CLI</button>
+          <button type="button" class="tab-pill" data-loom-tab="toml">veyl.toml</button>
+          <button type="button" class="tab-pill" data-loom-tab="lock">veyl.lock</button>
+        </div>
+
+        <div class="code-panel">
+          <div class="code-panel-header">
+            <span class="badge badge-valid">● Loom Configuration &amp; CLI</span>
+            <button type="button" class="code-copy-btn" id="loom-copy-btn">Copy</button>
+          </div>
+          <pre class="code-panel-body"><code id="loom-code"></code></pre>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="act-section" id="act-trace">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-kicker" style="--kicker-color: var(--accent-amber);">Act VI · Veyll Trace Debugger</p>
+          <h2 class="section-title reveal-heading">Rewind Any Run, One Step at a Time</h2>
+          <p class="section-lead">Move across ticks <code>t=00</code> to <code>t=14</code> to see what changed, why a branch was cut, and what the account looked like a moment before.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;">
+            <a href="https://github.com/veyll-lang/trace" target="_blank" rel="noopener noreferrer" class="hud-btn">veyll-lang/trace ↗</a>
+          </div>
+        </header>
+
+        <div class="glass-panel trace-scrubber-panel">
+          <div class="trace-scanline" id="trace-scanline" aria-hidden="true"></div>
+          <div class="trace-ticks-row" id="trace-ticks-row"></div>
+          <input type="range" class="trace-slider" id="trace-slider" min="0" max="14" value="8" aria-label="Scrub trace timeline ticks 0 to 14" />
+          <div class="trace-inspector-grid" id="trace-inspector"></div>
+        </div>
+
+        <div class="tab-bar" id="trace-feature-tabs">
+          <button type="button" class="tab-pill is-active" data-trace-tab="query">Query Language</button>
+          <button type="button" class="tab-pill" data-trace-tab="watch">Watch Expressions</button>
+          <button type="button" class="tab-pill" data-trace-tab="ci">Diff, CI &amp; DAP</button>
+        </div>
+
+        <div class="code-panel">
+          <div class="code-panel-header">
+            <span class="badge badge-amber">veyl-trace</span>
+            <button type="button" class="code-copy-btn" id="trace-copy-btn">Copy</button>
+          </div>
+          <pre class="code-panel-body"><code id="trace-feature-code"></code></pre>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="act-section" id="act-vscode">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-kicker" style="--kicker-color: var(--accent-vscode);">Act VII · Veyll for VS Code</p>
+          <h2 class="section-title reveal-heading">Write, Check, and Rewind Inside VS Code</h2>
+          <p class="section-lead">The official <code>veyll-lang.veyll</code> extension brings live rule checks, backward stepping, and visual timeline panels right next to your code.</p>
+        </header>
+
+        <div class="glass-panel vscode-window">
+          <div class="vscode-activity-bar" aria-label="VS Code Activity Bar">
+            <button type="button" class="vscode-act-btn is-active" data-vscode-pane="editor" title="Veyll Explorer">vyl</button>
+            <button type="button" class="vscode-act-btn" data-vscode-pane="dag" title="TimelineDagPanel (trace-sidebar.svg)">trc</button>
+            <button type="button" class="vscode-act-btn" data-vscode-pane="proof" title="ProofInspectorPanel (loom-sidebar.svg)">lm</button>
+          </div>
+
+          <div class="vscode-explorer">
+            <div style="color: var(--text-muted); margin-bottom: 8px; text-transform: uppercase; font-size: 0.68rem;">12 Custom File Icons</div>
+            <div class="vscode-file-grid" id="vscode-file-grid"></div>
+          </div>
+
+          <div class="vscode-main">
+            <div class="vscode-tabs" id="vscode-tabs">
+              <button type="button" class="vscode-tab is-active" data-vscode-pane="editor">ledger.vyl</button>
+              <button type="button" class="vscode-tab" data-vscode-pane="dag">TimelineDagPanel</button>
+              <button type="button" class="vscode-tab" data-vscode-pane="proof">ProofInspectorPanel</button>
+            </div>
+            <pre class="vscode-pane-body"><code id="vscode-pane-code"></code></pre>
+          </div>
+        </div>
+
+        <div class="glass-panel vscode-install-bar">
+          <div>
+            <div style="font-family: var(--font-display); font-weight: 600; font-size: 1rem;">Veyll for VS Code <span class="badge badge-vscode" style="margin-left: 6px;">veyll-lang.veyll</span></div>
+            <div class="prose-copy" style="font-size: 0.86rem;">Live rule checks, step-back debugging, and 12 custom file icons for your workspace.</div>
+          </div>
+          <div class="vscode-install-actions">
+            <a href="vscode:extension/veyll-lang.veyll" class="btn-primary">Install in VS Code</a>
+            <a href="https://open-vsx.org/extension/veyll-lang/veyll" target="_blank" rel="noopener noreferrer" class="btn-secondary">Open VSX ↗</a>
+            <a href="https://github.com/veyll-lang/vscode/releases/download/v1.0.5/veyll-1.0.5.vsix" class="btn-secondary">Download .vsix (v1.0.5) ↓</a>
+            <button type="button" class="btn-secondary copy-cmd-btn" data-copy="code --install-extension veyll-lang.veyll">code --install-extension veyll-lang.veyll</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="act-section" id="act-spec">
+      <div class="spec-hash-ticker tabular" id="spec-hash-ticker" aria-hidden="true">
+        <span>BLAKE3 · 0x9f2a..c41e · BTreeMap · mtime=0 · Ed25519 · loom-tlog #48192 · 128/128 CONFORMANCE · 0x7c1a..00f2 · </span>
+        <span>BLAKE3 · 0x9f2a..c41e · BTreeMap · mtime=0 · Ed25519 · loom-tlog #48192 · 128/128 CONFORMANCE · 0x7c1a..00f2 · </span>
+      </div>
+      <div class="container">
+        <header class="section-header">
+          <p class="section-kicker" style="--kicker-color: var(--accent-cyan);">Act VIII · Guarantees &amp; Trust</p>
+          <h2 class="section-title reveal-heading">Same Code. Same Result. Every Machine.</h2>
+          <p class="section-lead">Software should not behave differently on a teammate’s laptop. Veyll removes hidden randomness from the compiler, the runtime, and the package archive.</p>
+        </header>
+
+        <div class="grid-2">
+          <article class="glass-panel magnetic-card spec-card" style="--card-accent: var(--accent-indigo);">
+            <svg class="spec-border-svg" aria-hidden="true"><rect class="spec-border-rect" x="0.5" y="0.5" width="99.8%" height="99.8%" rx="14" ry="14" pathLength="100" /></svg>
+            <span class="badge badge-indigo">01 · Predictable Builds</span>
+            <h3>Ordered Maps, Identical Hashes</h3>
+            <p class="prose-copy"><code>veylc</code> and <code>veyl-runtime</code> use ordered <code>BTreeMap</code> and <code>BTreeSet</code> structures everywhere—so Linux, macOS, and Windows always produce the exact same BLAKE3 fingerprint.</p>
+          </article>
+
+          <article class="glass-panel magnetic-card spec-card" style="--card-accent: var(--accent-mint);">
+            <svg class="spec-border-svg" aria-hidden="true"><rect class="spec-border-rect" x="0.5" y="0.5" width="99.8%" height="99.8%" rx="14" ry="14" pathLength="100" /></svg>
+            <span class="badge badge-valid">02 · Signed Archives</span>
+            <h3>Clean .vylpkg Packages</h3>
+            <p class="prose-copy">Every <code>.vylpkg</code> bundle resets timestamps (<code>mtime = 0</code>), normalizes line endings, and requires Ed25519 + OIDC signatures before it can be published.</p>
+          </article>
+
+          <article class="glass-panel magnetic-card spec-card" style="--card-accent: var(--accent-amber);">
+            <svg class="spec-border-svg" aria-hidden="true"><rect class="spec-border-rect" x="0.5" y="0.5" width="99.8%" height="99.8%" rx="14" ry="14" pathLength="100" /></svg>
+            <span class="badge badge-amber"><span class="mint-pulse-dot" aria-hidden="true"></span> 03 · Public Proof Log</span>
+            <h3>Append-Only Verification</h3>
+            <p class="prose-copy">Published packages are recorded in <code>loom-tlog</code> alongside <code>META/proofs.json</code> receipts, so anyone can verify a dependency offline.</p>
+          </article>
+
+          <article class="glass-panel magnetic-card spec-card" style="--card-accent: var(--accent-cyan);">
+            <svg class="spec-border-svg" aria-hidden="true"><rect class="spec-border-rect" x="0.5" y="0.5" width="99.8%" height="99.8%" rx="14" ry="14" pathLength="100" /></svg>
+            <span class="badge badge-branch">04 · Roadmap (v0.2 → v1.0.0)</span>
+            <h3>Built for Long-Term Stability</h3>
+            <p class="prose-copy">From the v0.2 core lattice through v0.6 Loom and v0.8 Trace, <strong>v1.0.0</strong> ships with 128/128 deterministic conformance tests passing.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="act-section" id="act-tutorial">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-kicker" style="--kicker-color: var(--accent-indigo);">Act IX · Guided Tutorial &amp; Live Terminal</p>
+          <h2 class="section-title reveal-heading">Learn on the Real Veyll Toolchain</h2>
+          <p class="section-lead">Pick a lesson from the syllabus to read its guide, edit real <code>.vyl</code> code, and run <code>veyl check</code>, <code>veyl run</code>, <code>veyl trace</code>, <code>veyl test</code>, or <code>veylc emit-smt2</code> directly inside <code>veyl-sh</code>.</p>
+        </header>
+
+        <div class="tab-bar" id="lesson-group-tabs" role="tablist"></div>
+
+        <div class="lesson-workbench">
+          <aside class="glass-panel lesson-rail" aria-label="Veyll Lesson Syllabus">
+            <div class="lesson-rail-header">
+              <span>Syllabus</span>
+              <span class="tabular" id="lesson-rail-counter" style="color:var(--text-muted);">01 / 32</span>
+            </div>
+            <div class="lesson-rail-body">
+              <div class="lesson-rail-list" id="tutorial-lessons" data-lenis-prevent></div>
+              <div class="custom-rail-track" aria-hidden="true"><div class="custom-rail-thumb" id="lesson-rail-thumb"></div></div>
+            </div>
+          </aside>
+
+          <div class="lesson-stage">
+            <div class="glass-panel lesson-briefing">
+              <div id="lesson-active-prose" class="lesson-prose-body"></div>
+              <div style="display:flex;gap:8px;flex-shrink:0;align-self:flex-start;">
+                <button type="button" class="hud-btn" id="lesson-prev-btn">← Prev</button>
+                <button type="button" class="hud-btn" id="lesson-next-btn">Next →</button>
+              </div>
+            </div>
+
+            
+            <div class="glass-panel playground-card" id="vyl-playground" style="margin-bottom: 0;">
+          <div class="playground-toolbar">
+            <div class="term-quick-bar" id="term-quick-bar">
+              <button type="button" class="tab-pill" data-term-cmd="veyl check">veyl check</button>
+              <button type="button" class="tab-pill" data-term-cmd="veyl run">veyl run</button>
+              <button type="button" class="tab-pill" data-term-cmd="veyl trace">veyl trace</button>
+              <button type="button" class="tab-pill" data-term-cmd="veyl test">veyl test</button>
+              <button type="button" class="tab-pill" data-term-cmd="veylc emit-ir">veylc emit-ir</button>
+              <button type="button" class="tab-pill" data-term-cmd="veylc emit-smt2">veylc emit-smt2</button>
+              <button type="button" class="tab-pill" data-term-cmd="veyl doctor">veyl doctor</button>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+              <span class="badge badge-amber" id="playground-status">connecting...</span>
+              <button type="button" class="btn-primary playground-action-btn" id="playground-run" title="Run lesson (Ctrl+Enter)" aria-label="Run lesson">
+                <svg class="btn-icon-play" width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><polygon points="2,1 11,6 2,11" /></svg>
+                <span>Run</span>
+              </button>
+              <button type="button" class="btn-secondary playground-action-btn" id="playground-reset" title="Reset lesson code" aria-label="Reset lesson">
+                <svg class="btn-icon-reset" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 1 1 1.4 3.7" /><polyline points="2.5 4.5 2.5 8.2 6.2 8.2" /></svg>
+                <span>Reset</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="playground-stack">
+            <div class="code-panel" style="margin-bottom: 0;">
+              <div class="code-panel-header">
+                <span class="badge badge-indigo">playground.vyl</span>
+                <button type="button" class="code-copy-btn" id="playground-copy">Copy</button>
+              </div>
+              <textarea class="playground-editor" id="playground-editor" spellcheck="false" aria-label="Editable Veyll code snippet"></textarea>
+            </div>
+
+            <div class="code-panel veyl-terminal" style="margin-bottom: 0;">
+              <div class="term-titlebar">
+                <span class="term-dots" aria-hidden="true"><span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span></span>
+                <span>veyl-sh — ~/playground</span>
+                <span class="kbd-hint">Ctrl+Enter</span>
+              </div>
+              <div class="term-history" id="term-history" data-lenis-prevent aria-live="polite"></div>
+              <div class="term-prompt-row">
+                <span class="term-prompt-sigil">veyll@local:~/playground $</span>
+                <input type="text" class="term-input" id="term-input" placeholder="veyl check, veyl trace, veylc emit-smt2, help, clear..." autocomplete="off" spellcheck="false" aria-label="Interactive veyl-sh terminal command" />
+              </div>
+            </div>
+          </div>
+        </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="act-section" id="act-docs" style="position:relative;overflow:hidden;">
+      <canvas class="ambient-canvas" id="docs-canvas" aria-hidden="true"></canvas>
+      <div class="container">
+        <header class="section-header">
+          <p class="section-kicker" style="--kicker-color: var(--accent-blue);">Act X · Reference Manual</p>
+          <h2 class="section-title reveal-heading">The Complete Veyll Manual</h2>
+          <p class="section-lead">Browse chapter by chapter—covering foundations, syntax, temporal state, constraints, branching, CLI, Loom, Trace, and the formal specification. Click <strong>Try in Playground →</strong> on any <code>.vyl</code> block to run it live.</p>
+        </header>
+
+        <div class="docs-shell">
+          <aside class="docs-sidebar" aria-label="Documentation chapters">
+            <ul class="docs-tree" id="docs-tree"></ul>
+          </aside>
+
+          <article class="docs-prose" id="docs-prose" aria-live="polite"></article>
+
+          <aside class="docs-toc" aria-label="On this page">
+            <div class="docs-toc-label">On this page</div>
+            <ul class="docs-toc-list" id="docs-toc-list"></ul>
+            <a class="docs-edit-link" href="https://github.com/veyll-lang/docs" target="_blank" rel="noopener noreferrer">Edit on GitHub (veyll-lang/docs) ↗</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  
+  <footer class="act-footer" id="act-footer" style="position:relative;overflow:hidden;">
+    <canvas class="ambient-canvas" id="footer-canvas" aria-hidden="true"></canvas>
+    <div class="container">
+      <div class="quickstart-stack">
+        <div class="quickstart-strip">
+          <div class="quickstart-cmd"><span class="quickstart-prompt">$</span><code>veyl new my-ledger &amp;&amp; veyl check --timeline=all</code></div>
+          <button type="button" class="btn-secondary quickstart-copy" data-copy="veyl new my-ledger && veyl check --timeline=all">Copy</button>
+        </div>
+        <div class="quickstart-strip">
+          <div class="quickstart-cmd"><span class="quickstart-prompt">$</span><code>loom add @veyll/ledger@1.4.2</code></div>
+          <button type="button" class="btn-secondary quickstart-copy" data-copy="loom add @veyll/ledger@1.4.2">Copy</button>
+        </div>
+        <div class="quickstart-strip">
+          <div class="quickstart-cmd"><span class="quickstart-prompt">$</span><code>veyl-trace serve run_0x9f2a.vyltrace --open</code></div>
+          <button type="button" class="btn-secondary quickstart-copy" data-copy="veyl-trace serve run_0x9f2a.vyltrace --open">Copy</button>
+        </div>
+      </div>
+
+      <div class="footer-pulse-wrap">
+        <svg class="footer-svg" viewBox="0 0 520 96" role="img" aria-label="Opposing Indigo and Cyan 1:2 slope pulses converging at a Verified Mint node">
+          <path d="M 24 16 L 236 16 L 260 64" fill="none" stroke="var(--border-hairline-strong)" stroke-width="1.5" />
+          <path d="M 496 16 L 284 16 L 260 64" fill="none" stroke="var(--border-hairline-strong)" stroke-width="1.5" />
+          <path id="footer-pulse-left" d="M 24 16 L 236 16 L 260 64" fill="none" stroke="var(--accent-indigo)" stroke-width="2.5" stroke-dasharray="60 220" stroke-dashoffset="280" />
+          <path id="footer-pulse-right" d="M 496 16 L 284 16 L 260 64" fill="none" stroke="var(--accent-cyan)" stroke-width="2.5" stroke-dasharray="60 220" stroke-dashoffset="280" />
+          <circle id="footer-mint-halo" cx="260" cy="64" r="14" fill="var(--accent-mint-dim)" />
+          <circle cx="260" cy="64" r="6" fill="var(--accent-mint)" />
+          <text x="260" y="90" text-anchor="middle" fill="var(--accent-mint)" font-family="var(--font-mono)" font-size="10">● VERIFIED · veyll-lang/veyll · v1.0.0</text>
+        </svg>
+
+        <div class="footer-meta">
+          <span>Veyll Language Project · MIT / Apache-2.0</span>
+          <a href="#act-hero" data-scroll-target="#act-hero">Return to t=00 ↑</a>
+          <a href="https://github.com/veyll-lang/veyll" target="_blank" rel="noopener noreferrer">veyll ↗</a>
+          <a href="https://veyll-lang.github.io/loom/" target="_blank" rel="noopener noreferrer">Loom Registry ↗</a>
+          <a href="https://github.com/veyll-lang/trace" target="_blank" rel="noopener noreferrer">Trace ↗</a>
+          <a href="https://open-vsx.org/extension/veyll-lang/veyll" target="_blank" rel="noopener noreferrer">Open VSX ↗</a>
+          <a href="https://veyll-lang.github.io/docs/" target="_blank" rel="noopener noreferrer">docs ↗</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  
+  <div class="hairline-toast" id="hairline-toast" role="status" aria-live="polite">● Copied to clipboard</div>
+
+  
+  <div class="search-backdrop" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-input" hidden>
+    <div class="search-dialog">
+      <div class="search-input-row">
+        <span class="badge badge-amber">⌘K</span>
+        <input type="search" class="search-input" id="search-input" placeholder="Search Veyll acts, CLI, Loom, Trace, or .vyl examples..." autocomplete="off" />
+        <button type="button" class="hud-btn" id="search-close">Esc</button>
+      </div>
+      <ul class="search-results" id="search-results" role="listbox"></ul>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

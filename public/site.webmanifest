@@ -1,0 +1,26 @@
+{
+  "name": "Veyll Documentation",
+  "short_name": "Veyll",
+  "description": "Temporal constraint-based programming language. Beyond linear execution.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#07090D",
+  "theme_color": "#07090D",
+  "icons": [
+    {
+      "src": "./icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
