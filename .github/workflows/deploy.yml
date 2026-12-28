@@ -25,6 +25,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+        env:
+          VITE_VEYL_RUNNER_URL: ${{ vars.VITE_VEYL_RUNNER_URL || 'https://veyll-runner.onrender.com' }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

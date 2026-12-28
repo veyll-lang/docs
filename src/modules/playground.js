@@ -79,21 +79,37 @@ export function ansiToHtml(raw) {
 
 let playgroundApi = null;
 let apiBase = '';
+const REMOTE_RUNNER_URL = (import.meta.env.VITE_VEYL_RUNNER_URL || 'https://veyll-runner.onrender.com').replace(/\/$/, '');
+
+async function probeRunner(base, timeoutMs) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(`${base}/api/veyl/health`, { signal: controller.signal });
+    if (res.ok) {
+      const data = await res.json();
+      if (data.connected) {
+        apiBase = base;
+        return data;
+      }
+    }
+  } catch {
+
+  } finally {
+    clearTimeout(timer);
+  }
+  return null;
+}
 
 async function detectRunner() {
-  for (const base of ['', 'http://127.0.0.1:4174']) {
-    try {
-      const res = await fetch(`${base}/api/veyl/health`);
-      if (res.ok) {
-        const data = await res.json();
-        if (data.connected) {
-          apiBase = base;
-          return data;
-        }
-      }
-    } catch {
+  const isLocalHost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+  const candidates = isLocalHost
+    ? [{ base: '', timeout: 2500 }, { base: 'http://127.0.0.1:4174', timeout: 2500 }, { base: REMOTE_RUNNER_URL, timeout: 15000 }]
+    : [{ base: REMOTE_RUNNER_URL, timeout: 15000 }];
 
-    }
+  for (const { base, timeout } of candidates) {
+    const health = await probeRunner(base, timeout);
+    if (health) return health;
   }
   return null;
 }
@@ -451,6 +467,6 @@ export function initPlayground() {
     runnerOnline = Boolean(health?.connected);
     updateStatusBadge(health);
     if (runnerOnline) execCommand('veyl check');
-    else appendEntry('veyl --version', 'Local veyl runner is not attached. Run `npm run dev` or `npm run runner` to execute veyl/veylc commands.', true);
+    else appendEntry('veyl --version', `Runner (${REMOTE_RUNNER_URL}) is waking up or unavailable. Click Run to retry, or run \`npm run dev\` locally.`, true);
   });
 }

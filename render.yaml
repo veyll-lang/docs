@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: veyll-runner
+    runtime: docker
+    dockerfilePath: ./Dockerfile.runner
+    plan: free
+    healthCheckPath: /api/veyl/health
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: ALLOWED_ORIGINS
+        value: https://veyll-lang.github.io,http://localhost:5173,http://127.0.0.1:5173
