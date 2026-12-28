@@ -79,7 +79,7 @@ export function ansiToHtml(raw) {
 
 let playgroundApi = null;
 let apiBase = '';
-const REMOTE_RUNNER_URL = (import.meta.env.VITE_VEYL_RUNNER_URL || 'https://veyll-runner.onrender.com').replace(/\/$/, '');
+const REMOTE_RUNNER_URL = (import.meta.env.VITE_VEYL_RUNNER_URL || 'https://docs-xitn.onrender.com').replace(/\/$/, '');
 
 async function probeRunner(base, timeoutMs) {
   const controller = new AbortController();
