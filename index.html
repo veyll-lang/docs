@@ -778,14 +778,35 @@
   <div class="hairline-toast" id="hairline-toast" role="status" aria-live="polite">● Copied to clipboard</div>
 
   
-  <div class="search-backdrop" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-input" hidden>
-    <div class="search-dialog">
+  <div class="search-backdrop" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-input" data-lenis-prevent hidden>
+    <div class="search-dialog" role="document">
       <div class="search-input-row">
         <span class="badge badge-amber">⌘K</span>
-        <input type="search" class="search-input" id="search-input" placeholder="Search Veyll acts, CLI, Loom, Trace, or .vyl examples..." autocomplete="off" />
+        <input type="search" class="search-input" id="search-input" placeholder="Search Veyll manual, lessons, CLI commands, or concepts..." autocomplete="off" spellcheck="false" />
+        <button type="button" class="search-clear-btn" id="search-clear" aria-label="Clear search" hidden>Clear</button>
         <button type="button" class="hud-btn" id="search-close">Esc</button>
       </div>
-      <ul class="search-results" id="search-results" role="listbox"></ul>
+      <div class="search-filter-bar" id="search-filter-bar" role="tablist" aria-label="Filter search results">
+        <div class="search-filter-pills">
+          <button type="button" class="search-filter-pill is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button type="button" class="search-filter-pill" data-filter="manual" role="tab" aria-selected="false">Manual</button>
+          <button type="button" class="search-filter-pill" data-filter="lesson" role="tab" aria-selected="false">Lessons</button>
+          <button type="button" class="search-filter-pill" data-filter="cli" role="tab" aria-selected="false">CLI</button>
+          <button type="button" class="search-filter-pill" data-filter="act" role="tab" aria-selected="false">Acts</button>
+        </div>
+        <span class="search-count tabular" id="search-count"></span>
+      </div>
+      <div class="search-suggestions" id="search-suggestions" aria-label="Suggested searches"></div>
+      <div class="search-results-wrap">
+        <ul class="search-results" id="search-results" role="listbox" data-lenis-prevent></ul>
+        <div class="search-rail-track" id="search-rail-track" aria-hidden="true">
+          <div class="search-rail-thumb" id="search-rail-thumb"></div>
+        </div>
+      </div>
+      <div class="search-footer">
+        <span><kbd class="kbd-hint">↑</kbd><kbd class="kbd-hint">↓</kbd> Navigate · <kbd class="kbd-hint">↵</kbd> Open · <kbd class="kbd-hint">Esc</kbd> Close</span>
+        <span class="search-footer-context tabular" id="search-footer-context">100 pages · 48 lessons</span>
+      </div>
     </div>
   </div>
 
